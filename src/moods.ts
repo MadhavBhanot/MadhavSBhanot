@@ -10,7 +10,7 @@ export type Mood = {
 
 export const MOODS: Mood[] = [
   // Flower: blue petals
-  { ramp: ["#0d1528", "#28508f", "#6ea6e6", "#d3ebfb"], ink: "#6fa0dd", weights: [0.08, 0.5, 0, 0], shape: [0.7, 0.9, 0.0, 0.34], shade: [0.5, 0.0, 0.3], glow: [0, 0] },
+  { ramp: ["#0d1528", "#28508f", "#6ea6e6", "#d3ebfb"], ink: "#d6edff", weights: [0.08, 0.5, 0, 0], shape: [0.7, 0.9, 0.0, 0.34], shade: [0.5, 0.0, 0.3], glow: [0, 0] },
   // Portrait: black, ultramarine halo, bone
   { ramp: ["#04030a", "#1a10a8", "#7d7ac4", "#c8bbbe"], ink: "#f6f0ee", weights: [0.5, 0, 0, 0], shape: [0.62, 0.95, -0.03, 0.3], shade: [0.2, 0.5, 0.95], glow: [0, 0] },
   // Gaminai: olive, gold, slate

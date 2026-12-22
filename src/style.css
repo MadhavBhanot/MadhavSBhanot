@@ -20,15 +20,13 @@ a, button { color: inherit; }
 .plain body { background: linear-gradient(170deg, #0d1528, #28508f 30%, #4a1846 62%, #050609) fixed; }
 
 /* Your way home on the left, everything else folded into one word on the right. */
-.home, .menu { position: fixed; z-index: 5; top: 0; margin: calc(var(--edge) - 10px); font-size: 17px; line-height: 1; transition: color 0.6s, opacity 0.6s, visibility 0.6s; }
+.home, .menu { position: fixed; z-index: 5; top: 0; margin: calc(var(--edge) - 10px); font-size: 17px; line-height: 1; transition: color 0.6s; }
 .home { left: 0; padding: 10px; text-decoration: none; }
 .menu { right: 0; text-align: right; }
 .home, .menu > button { text-shadow: 0 0 10px rgb(0 0 0 / 0.8), 0 0 3px rgb(0 0 0 / 0.5); }
 .menu button { border: 0; background: none; cursor: pointer; font: inherit; }
 .menu > button { padding: 10px; }
 .home:hover, .menu.open > button { font-style: italic; }
-/* The hero already says the name. */
-[data-scene="0"] .home { opacity: 0; visibility: hidden; }
 [data-scene="6"] :is(.home, .menu:not(.open)) { color: #1d1512; }
 [data-scene="6"] :is(.home, .menu:not(.open) > button) { text-shadow: none; }
 
@@ -58,7 +56,7 @@ section { min-height: 215vh; }
 .copy > * + * { margin-top: 1em; }
 .copy p:not([class]) { opacity: 0.86; }
 .facts { position: static !important; }
-.facts span, .clock small, .note, .when, .role, dt {
+.facts span, .clock small, .note, .when, dt {
   font: 600 clamp(10.5px, 0.82vw, 13px)/1.22 var(--caps); text-transform: uppercase; letter-spacing: 0.01em;
 }
 .facts span { position: absolute; text-shadow: 0 0 10px rgb(0 0 0 / 0.4); }
@@ -108,8 +106,10 @@ section { min-height: 215vh; }
 
 /* Placement, scene by scene */
 .hero .script { font-size: 25vw; left: 50%; top: 50%; translate: -52% -50%; }
-.intro { left: var(--edge); bottom: var(--edge); }
-.role { margin-top: 0.9em; opacity: 0.85; text-shadow: 0 0 10px rgb(0 0 0 / 0.4); }
+.hero .facts span:nth-child(1) { left: 21%; top: 27%; text-align: right; }
+.hero .facts span:nth-child(2) { left: 73%; top: 33%; }
+.hero .facts span:nth-child(3) { left: 68%; top: 71%; }
+.spaced { left: 14%; right: 14%; bottom: 13%; display: flex; justify-content: space-between; font: italic 400 clamp(20px, 1.9vw, 32px)/1 var(--serif); }
 
 .about .copy { left: 9%; top: 27%; width: min(36vw, 560px); }
 .about .lede { font-size: clamp(27px, 2.9vw, 50px); line-height: 1.14; }
@@ -185,7 +185,8 @@ dd { margin: 0; }
   .pin .facts { position: absolute !important; left: 22px; right: 22px; bottom: 28px; display: flex; gap: 18px; justify-content: space-between; }
   .pin .facts span { position: static; text-align: left !important; }
   .gaminai .facts span:nth-child(4), .swar .facts span:nth-child(3) { display: none; }
-  .intro { left: 22px; bottom: 34px; }
+  .hero .facts { bottom: 36px; }
+  .spaced { left: 22px; right: 22px; bottom: 112px; font-size: 21px; }
   .proscape .clock { left: 50%; top: 27%; font-size: 46px; }
   .history { padding: 30vh 22px 40vh; }
   .history article { grid-template-columns: 1fr; padding: 30px 0; }
