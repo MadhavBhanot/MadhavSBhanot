@@ -89,10 +89,8 @@ function menu() {
 
 function soundButton() {
   const button = $<HTMLButtonElement>("[data-sound]");
-  const show = () => {
-    button.textContent = sound.on ? "Sound on" : "Sound off";
-    button.setAttribute("aria-pressed", String(sound.on));
-  };
+  // Says what a click will do, not the current state.
+  const show = () => { button.textContent = sound.on ? "Turn sound off" : "Turn sound on"; };
   button.addEventListener("click", () => { sound.set(!sound.on); show(); });
   return show;
 }
