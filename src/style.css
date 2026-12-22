@@ -75,6 +75,8 @@ section { min-height: 215vh; }
     radial-gradient(34vw 22vh at 26vw 66vh, rgb(74 134 224 / calc(var(--load, 0) * 0.5)), transparent) #0d1528; }
 .loading main { pointer-events: none; }
 .loading section:not(.hero), .loading .hero .pin > *:not(.script) { visibility: hidden; }
+/* Already faded out on entry, or every scene would fade out at once over the hero. */
+.loading section:not(.hero) :is(.pin, .roll) { opacity: 0; }
 .loading .hero .script { opacity: calc(0.12 + var(--load, 0) * 0.88); filter: blur(calc((1 - var(--load, 0)) * 26px)); }
 .loading .loader { display: block; position: fixed; z-index: 6; left: 0; right: 0; bottom: 14%; height: 5em; text-align: center; }
 .loader > * { position: absolute; inset: 0; transition: opacity 0.8s; }
