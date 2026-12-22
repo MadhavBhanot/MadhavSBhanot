@@ -28,13 +28,17 @@
     <canvas id="stage" aria-hidden="true"></canvas>
 
     <nav class="corners" aria-label="Main">
-      <a href="#top">Madhav Bhanot</a>
-      <a href="#work">Work</a>
-      <a href="/Madhav-Bhanot-Resume.pdf" download>Resume</a>
-      <a href="#hi">Say hi</a>
+      <a class="home" href="#top">Madhav Bhanot</a>
+      <div class="menu" data-menu>
+        <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+          <li><a href="#work">Work</a></li>
+          <li><a href="/Madhav-Bhanot-Resume.pdf" download>Resume</a></li>
+          <li><a href="#hi">Say hi</a></li>
+          <li class="sound"><button type="button" data-sound aria-pressed="false">Sound off</button></li>
+        </ul>
+      </div>
     </nav>
-
-    <button class="sound" type="button" data-sound aria-pressed="false">Sound off</button>
 
     <div class="loader">
       <p class="count" data-count>0%</p>
@@ -49,12 +53,10 @@
       <section class="hero" id="top" data-scene>
         <div class="pin">
           <h1 class="script">Madhav</h1>
-          <p class="facts">
-            <span>AI full-stack<br />engineer</span>
-            <span>Mumbai, open to<br />relocation and remote</span>
-            <span>Open to work</span>
-          </p>
-          <p class="spaced"><span>I</span> <span>build</span> <span>AI products</span> <span>end to end</span></p>
+          <div class="intro">
+            <p class="lede">I build AI products end to end</p>
+            <p class="role">AI full-stack engineer, Mumbai<br />Open to work, relocation and remote</p>
+          </div>
         </div>
       </section>
 

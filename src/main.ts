@@ -68,6 +68,25 @@ function microphone() {
   return () => stop?.();
 }
 
+/** Opens as a mouse arrives, or on a tap or Enter. */
+function menu() {
+  const el = $("[data-menu]"), button = el.querySelector("button")!;
+  let hovered = false;
+  const set = (open: boolean) => {
+    el.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  const hover = (e: PointerEvent) => { if (e.pointerType === "mouse") set(hovered = e.type === "pointerenter"); };
+  el.addEventListener("pointerenter", hover);
+  el.addEventListener("pointerleave", hover);
+  // Hovering has already opened it, so a click there must not shut it again.
+  button.addEventListener("click", () => set(hovered || !el.classList.contains("open")));
+  el.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) set(false); });
+  el.addEventListener("focusout", (e) => { if (e.relatedTarget && !el.contains(e.relatedTarget as Node)) set(false); });
+  document.addEventListener("pointerdown", (e) => { if (!el.contains(e.target as Node)) set(false); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); button.focus(); } });
+}
+
 function soundButton() {
   const button = $<HTMLButtonElement>("[data-sound]");
   const show = () => {
@@ -109,6 +128,7 @@ function door() {
 
 async function start() {
   visitClock();
+  menu();
   const load = loader();
   const [stage] = await Promise.all([
     createStage($<HTMLCanvasElement>("#stage"), still, (v) => load.set(v * 0.99)),
@@ -130,7 +150,7 @@ async function start() {
   document.body.focus();
   scroll.hold(false);
 
-  // Corner links glide to the middle of a scene, and tabbing into a scene that is out of sight brings it in.
+  // Menu links glide to the middle of a scene, and tabbing into a scene that is out of sight brings it in.
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
     const i = sections.findIndex((s) => `#${s.id}` === a.hash);
     if (i < 0) return;
