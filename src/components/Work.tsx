@@ -72,20 +72,23 @@ export function Work() {
         </div>
 
         <div className="work-row">
-          {PROJECTS.map((p) => (
-            <a className="work-card" key={p.title} href={p.href} target="_blank" rel="noreferrer" data-reveal>
+          {PROJECTS.map((p) => {
+            const Card = p.href ? "a" : "div";
+            return (
+            <Card className="work-card" key={p.title} {...(p.href && { href: p.href, target: "_blank", rel: "noreferrer" })} data-reveal>
               <Thumbnail shot={p.shot} index={p.index} size="sm" win={p.win} />
               <div className="work-head">
                 <div>
                   <p className="eyebrow eyebrow--sm">{p.meta}</p>
                   <h3 className="work-title">{p.title}</h3>
                 </div>
-                <ArrowButton />
+                {p.href && <ArrowButton />}
               </div>
               <p className="work-desc">{p.description}</p>
               <p className="work-stack">{p.stack}</p>
-            </a>
-          ))}
+            </Card>
+            );
+          })}
         </div>
       </div>
     </section>
