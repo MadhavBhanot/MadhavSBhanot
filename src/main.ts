@@ -1,4 +1,5 @@
 import "./style.css";
+import { seeScene, track } from "./analytics";
 import { voice } from "./formations";
 import { createScroll } from "./scroll";
 import { createSound } from "./sound";
@@ -46,6 +47,7 @@ function microphone() {
       };
       listen();
       voice.on = true;
+      track("voice demo used");
       sound.duck(true);
       button.textContent = "Stop listening";
       button.setAttribute("aria-pressed", "true");
@@ -91,7 +93,7 @@ function soundButton() {
   const button = $<HTMLButtonElement>("[data-sound]");
   // Says what a click will do, not the current state.
   const show = () => { button.textContent = sound.on ? "Turn sound off" : "Turn sound on"; };
-  button.addEventListener("click", () => { sound.set(!sound.on); show(); });
+  button.addEventListener("click", () => { sound.set(!sound.on); show(); track("sound toggled", { on: sound.on }); });
   return show;
 }
 
@@ -141,7 +143,9 @@ async function start() {
   const stopMic = microphone(), showSound = soundButton();
   const scroll = createScroll(sections, still);
   scroll.hold(true);
+  const waited = Math.round(performance.now() / 100) / 10;
   if (await door()) sound.set(true);
+  track("entered", { sound: sound.on, load_seconds: waited });
   showSound();
   root.classList.remove("loading", "ready");
   root.classList.add("live");
@@ -184,7 +188,10 @@ async function start() {
       if (on !== 3) stopMic();
       shown = on;
     }
-    if (root.dataset.scene !== String(current)) root.dataset.scene = String(current);
+    if (root.dataset.scene !== String(current)) {
+      root.dataset.scene = String(current);
+      seeScene(sections[current].classList[0]);
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -195,4 +202,5 @@ start().catch((err) => {
   console.warn("Portfolio running without its canvas:", err);
   root.classList.remove("loading", "ready", "live");
   root.classList.add("plain");
+  track("plain version shown");
 });

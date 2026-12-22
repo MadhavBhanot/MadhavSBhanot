@@ -53,5 +53,6 @@ npm run dev
 | [`src/stage.ts`](src/stage.ts), [`src/shaders.ts`](src/shaders.ts) | The renderer |
 | [`src/sound.ts`](src/sound.ts) | The ambience |
 | [`src/scroll.ts`](src/scroll.ts) | Slow scrolling that settles on a scene |
+| [`src/analytics.ts`](src/analytics.ts) | Anonymous visit counts, without cookies |
 
 Built with [three.js](https://threejs.org), [Lenis](https://lenis.dev), TypeScript and Vite.
