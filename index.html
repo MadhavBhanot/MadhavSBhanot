@@ -2,34 +2,202 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Madhav Singh Bhanot — AI full-stack engineer building LLM products end to end. React, TypeScript, Node.js, Python, Postgres, RAG." />
-    <meta name="theme-color" content="#0d0d0d" />
-    <title>Madhav Singh Bhanot — Software Engineer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Madhav Singh Bhanot, AI full-stack engineer</title>
+    <meta name="description" content="Madhav Singh Bhanot builds AI products end to end: Gaminai, Swar, ProScape and more. React, TypeScript, Node.js, Python, Postgres." />
+    <meta name="theme-color" content="#0d1528" />
     <link rel="canonical" href="https://madhavbhanot.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Madhav Singh Bhanot" />
     <meta property="og:url" content="https://madhavbhanot.vercel.app/" />
-    <meta property="og:title" content="Madhav Singh Bhanot — AI Full-Stack Engineer" />
-    <meta property="og:description" content="Building LLM products end to end. React, TypeScript, Node.js, Python, Postgres, RAG." />
+    <meta property="og:title" content="Madhav Singh Bhanot, AI full-stack engineer" />
+    <meta property="og:description" content="One swarm of words that re-forms as you scroll. Gaminai, Swar, ProScape and more, built end to end." />
     <meta property="og:image" content="https://madhavbhanot.vercel.app/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="MADHAV in large serif letters behind a line-sketch portrait" />
+    <meta property="og:image:alt" content="Madhav in script lettering over a glowing flower made of words" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Madhav Singh Bhanot — AI Full-Stack Engineer" />
-    <meta name="twitter:description" content="Building LLM products end to end. React, TypeScript, Node.js, Python, Postgres, RAG." />
-    <meta name="twitter:image" content="https://madhavbhanot.vercel.app/og.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat&family=Domine:wght@400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Pinyon+Script&family=Sorts+Mill+Goudy:ital@0;1&display=swap" />
+    <link rel="preload" as="image" href="/sketch.webp" />
+    <script>document.documentElement.classList.add("loading");</script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body tabindex="-1">
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <nav class="corners" aria-label="Main">
+      <a href="#top">Madhav Bhanot</a>
+      <a href="#work">Work</a>
+      <a href="/Madhav-Bhanot-Resume.pdf" download>Resume</a>
+      <a href="#hi">Say hi</a>
+    </nav>
+
+    <button class="sound" type="button" data-sound aria-pressed="false">Sound off</button>
+
+    <div class="loader">
+      <p class="count" data-count>0%</p>
+      <p class="door">
+        <button type="button" data-enter="sound">Enter with sound</button>
+        <button type="button" data-enter="quiet">Enter quietly</button>
+        <small>Best with headphones</small>
+      </p>
+    </div>
+
+    <main>
+      <section class="hero" id="top" data-scene>
+        <div class="pin">
+          <h1 class="script">Madhav</h1>
+          <p class="facts">
+            <span>AI full-stack<br />engineer</span>
+            <span>Mumbai, open to<br />relocation and remote</span>
+            <span>Open to work</span>
+          </p>
+          <p class="spaced"><span>I</span> <span>build</span> <span>AI products</span> <span>end to end</span></p>
+        </div>
+      </section>
+
+      <section class="about" id="about" data-scene>
+        <div class="pin">
+          <div class="copy">
+            <h2 class="lede">Hi, I'm Madhav. I work across full-stack and AI, and care most about the part people actually touch.</h2>
+            <p>I built agent interfaces, real-time Node.js backends and Python eval pipelines at Innate AI in Helsinki, and an Instagram-style social app end to end at Krishlabs in Bangalore.</p>
+          </div>
+          <p class="facts">
+            <span>B.Tech Computer Science<br />Bharati Vidyapeeth, Pune</span>
+            <span>Class of 2026<br />CGPA 8.32</span>
+            <span>3rd place of 200+<br />Dev with AI Hackathon</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="gaminai" id="work" data-scene>
+        <div class="pin">
+          <h2 class="script">Gaminai</h2>
+          <div class="copy">
+            <p class="lede">Ask it anything. It answers with its sources showing.</p>
+            <p>A research assistant that streams cited answers. Hybrid retrieval finds the passages, a reranker keeps the good ones, and an agent mode plans questions that take several hops. An LLM judge scores every change before it ships.</p>
+            <p class="links"><a href="https://gaminai-alpha.vercel.app/" target="_blank" rel="noreferrer">Try Gaminai</a> <a href="https://gaminai-alpha.vercel.app/evals" target="_blank" rel="noreferrer">See the evals</a> <a href="https://github.com/MadhavBhanot/Gamanai" target="_blank" rel="noreferrer">Code</a></p>
+          </div>
+          <p class="facts">
+            <span>99% of answers<br />cite a source</span>
+            <span>100% multi-hop<br />faithfulness</span>
+            <span>10 of 10 prompt<br />injections resisted</span>
+            <span>React, Express, pgvector<br />Vercel AI SDK, MCP</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="swar" data-scene>
+        <div class="pin">
+          <h2 class="script">Swar</h2>
+          <div class="copy">
+            <p class="lede">Hold a key, speak, and the words land in whatever app you're in.</p>
+            <p>Voice dictation for Windows, written in Rust. The speech model runs on your own PC, and your clipboard is put back afterwards.</p>
+            <p class="links"><button type="button" data-mic aria-pressed="false">Speak to the wave</button></p>
+            <p class="note" data-mic-note>Uses your microphone. The sound never leaves this tab.</p>
+          </div>
+          <p class="facts">
+            <span>Four speech models<br />all on-device</span>
+            <span>Rust, egui, ONNX<br />Win32</span>
+            <span>Swar, Hindi for<br />a musical note</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="proscape" data-scene>
+        <div class="pin">
+          <p class="clock"><span data-clock>00:00</span><small>your visit so far</small></p>
+          <h2 class="script">ProScape</h2>
+          <div class="copy">
+            <p class="lede">A focus workspace that keeps working when the internet doesn't.</p>
+            <p>Playlists and media are cached on your device, so coming back is instant. A caching layer on the server cut YouTube API latency in half.</p>
+            <p class="links"><a href="https://pro-scape.vercel.app/" target="_blank" rel="noreferrer">Open ProScape</a> <a href="https://github.com/MadhavBhanot/ProScape" target="_blank" rel="noreferrer">Code</a></p>
+          </div>
+          <p class="facts">
+            <span>React 19, IndexedDB<br />Express 5, OAuth</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="runaway" data-scene>
+        <div class="pin">
+          <h2 class="script">RunAway</h2>
+          <div class="copy">
+            <p class="lede">A sketchbook where a stickman runs through the rain.</p>
+            <p>The scenery, the three gaits and even the sound of the rain are generated in code, with zero dependencies. Batching the rain cut draw calls by 98%.</p>
+            <p class="links"><a href="https://runaway-jade.vercel.app/" target="_blank" rel="noreferrer">Go for a run</a> <a href="https://github.com/MadhavBhanot/RunAway" target="_blank" rel="noreferrer">Code</a></p>
+          </div>
+          <p class="facts">
+            <span>Canvas 2D, Web Audio<br />plain JavaScript</span>
+            <span>358 unit tests</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="movies" data-scene>
+        <div class="pin">
+          <h2 class="script">Movie Recommender</h2>
+          <div class="copy">
+            <p class="lede">Something to watch tonight, based on what people like you enjoyed.</p>
+            <p class="links"><a href="https://madsreccoms.netlify.app/" target="_blank" rel="noreferrer">Find a film</a></p>
+          </div>
+          <p class="facts">
+            <span>React, Python<br />TMDB API</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="history" id="experience" data-scene>
+        <div class="roll">
+          <h2 class="script">So far</h2>
+          <article>
+            <p class="when">Aug 2026 to now</p>
+            <h3>Open source contributor</h3>
+            <div>
+              <p><a href="https://github.com/semantica-agi/semantica/pull/2219" target="_blank" rel="noreferrer">semantica</a>, 15k stars, merged. Fixed three Python security regression tests that failed instead of skipping when FastAPI wasn't installed.</p>
+              <p><a href="https://github.com/lingdojo/kana-dojo/pull/28654" target="_blank" rel="noreferrer">kana-dojo</a>, 4k stars, merged. Added a community UI theme.</p>
+            </div>
+          </article>
+          <article>
+            <p class="when">Jul to Oct 2025</p>
+            <h3>Full-stack and React developer<br /><em>Innate AI, Helsinki, remote</em></h3>
+            <div>
+              <p>Built the React and TypeScript interface of an LLM research platform for VC advisory teams: an agent thinking view, live sources and editable reports.</p>
+              <p>Wrote the WebSocket layer and a real-time signals pipeline that updates about 300ms faster than polling, plus multi-tenant access control, document parsing for RAG and an LLM-as-judge eval harness.</p>
+            </div>
+          </article>
+          <article>
+            <p class="when">Nov 2024 to Apr 2025</p>
+            <h3>Junior full-stack developer<br /><em>Krishlabs, Bangalore</em></h3>
+            <div>
+              <p>Built an Instagram-style social app end to end with Expo, Node.js and MongoDB: reels, stories, photo editing, an interest-ranked feed, live chat and push notifications, over 50+ REST endpoints.</p>
+            </div>
+          </article>
+          <article class="tools">
+            <p class="when">Tools I use</p>
+            <dl>
+              <div><dt>Frontend</dt><dd>React 19, TypeScript, Next.js, React Native, Vue.js, Tailwind CSS, Framer Motion</dd></div>
+              <div><dt>Backend</dt><dd>Node.js, Express, WebSockets, Socket.IO, SSE, pub/sub, OAuth 2.0, JWT, Prisma</dd></div>
+              <div><dt>AI and data</dt><dd>RAG, agents, pgvector, LLM-as-judge evals, Vercel AI SDK, MCP, Langfuse, LangSmith, Airflow</dd></div>
+              <div><dt>Everything else</dt><dd>Postgres, Supabase, MongoDB, Docker, AWS, GitHub Actions, Python, Rust, Java, SQL, Vitest</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="hi" id="hi" data-scene>
+        <div class="pin">
+          <h2 class="script">Say hi</h2>
+          <div class="copy">
+            <p class="lede">I'm looking for a team that builds with AI and sweats the details.</p>
+            <p class="links"><a href="mailto:mdhvbhanot@gmail.com">mdhvbhanot@gmail.com</a></p>
+            <p class="links"><a href="https://linkedin.com/in/madhavbhanot" target="_blank" rel="noreferrer">LinkedIn</a> <a href="https://github.com/madhavbhanot" target="_blank" rel="noreferrer">GitHub</a> <a href="/Madhav-Bhanot-Resume.pdf" download>Resume</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
